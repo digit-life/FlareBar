@@ -6,10 +6,13 @@ infrastructure) live in [docs/engineering-log.md](docs/engineering-log.md).
 
 ## Unreleased
 
+## 0.6.0 — 2026-12-02
+
 ### Changed
 
-- The public project home is [digit-life/FlareBar](https://github.com/digit-life/FlareBar). Install by building
-  from source; there is no notarized download or official Homebrew cask yet.
+- The public project home is [digit-life/FlareBar](https://github.com/digit-life/FlareBar). The first public
+  binary is unsigned / ad-hoc (not notarized). Gatekeeper: right-click Open, Open Anyway, or
+  `xattr -dr com.apple.quarantine`. There is no official Homebrew cask. The widget needs a local Team.
 
 ### Fixed
 
@@ -121,7 +124,7 @@ infrastructure) live in [docs/engineering-log.md](docs/engineering-log.md).
 
 ### Changed
 
-- Releases are now signed with a Developer ID and notarized by Apple, so the app opens without the "Open Anyway" detour.
+- The first public binary is unsigned / ad-hoc; it is not Developer ID signed or notarized.
 - The global hotkey (⌃⌥F) now hides the panel when it is already open, like clicking the menu bar icon.
 - Deployment notifications name the project and are grouped per project in Notification Center.
 - With many projects, polling now spaces itself out so that FlareBar uses at most a quarter of your Cloudflare API
