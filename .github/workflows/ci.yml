@@ -39,14 +39,17 @@ jobs:
         run: swift build
 
       # GitHub-hosted macos-26：Swift Testing 默认进程内并行，会饿死 @MainActor
-      # 轮询循环，并触发 swift-testing-helper SIGABRT（freed pointer was not the last
-      # allocation）。`swift test` 的默认 --no-parallel 只约束 SPM 多进程，不会传给
-      # Swift Testing；这里显式传入。自托管 flarebar-ci 保持默认并行。
+      # 轮询循环。`swift test` 的默认 --no-parallel 只约束 SPM 多进程，不会传给
+      # Swift Testing。显式 --no-parallel 之后仍会在
+      # startPrefetchesProjectsWhileAccountsRestoreIsInFlight 上 SIGABRT
+      # （freed pointer was not the last allocation）——macos-26 的 libmalloc
+      # nano-zone 比自托管严，关掉 nano-zone。自托管 flarebar-ci 保持默认并行。
       - name: Unit tests
         run: |
           extra=()
           if [ "$RUNNER_ENVIRONMENT" = github-hosted ]; then
             extra=(--no-parallel)
+            export MallocNanoZone=0
           fi
           swift test "${extra[@]}" || {
             echo "::warning::swift test failed; retrying once"
