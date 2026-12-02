@@ -1,0 +1,9 @@
+MARKETING_VERSION = 0.5.2
+CURRENT_PROJECT_VERSION = 8
+
+// Debug 构建用独立身份（bundle id 与 App Group 带 .dev 后缀），与已安装的正式版互不干扰。
+FLAREBAR_BUNDLE_ID_SUFFIX =
+FLAREBAR_BUNDLE_ID_SUFFIX[config=Debug] = .dev
+
+// 本机私有覆盖（签名 team 等），不进版本库。模板见 Configuration/Local.xcconfig.example。
+#include? "Local.xcconfig"

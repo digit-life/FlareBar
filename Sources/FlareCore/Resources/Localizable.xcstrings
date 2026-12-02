@@ -1,0 +1,1032 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "An upload is still in progress" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上传仍在进行"
+          }
+        }
+      }
+    },
+    "Quitting now interrupts the upload to %@. You would have to start it again." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "现在退出会中断到 %@ 的上传，需要重新开始。"
+          }
+        }
+      }
+    },
+    "Keep uploading" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "继续上传"
+          }
+        }
+      }
+    },
+    "Quit anyway" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "仍要退出"
+          }
+        }
+      }
+    },
+    "Projects could not be loaded yet; retrying automatically." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "项目还没有加载成功，正在自动重试。"
+          }
+        }
+      }
+    },
+    "Notifications for FlareBar are turned off in System Settings, so none will be delivered." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "系统设置里已关闭 FlareBar 的通知，所以不会收到任何通知。"
+          }
+        }
+      }
+    },
+    "Open Notification Settings" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开通知设置"
+          }
+        }
+      }
+    },
+    "Your project is deployed." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "项目部署正常。"
+          }
+        }
+      }
+    },
+    "Your project needs attention." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "项目需要处理。"
+          }
+        }
+      }
+    },
+    "Scanning the dropped files…" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在扫描拖入的文件…"
+          }
+        }
+      }
+    },
+    "The file changed while it was being uploaded; drop the folder again: %@" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "文件在上传过程中被修改，请重新拖入：%@"
+          }
+        }
+      }
+    },
+    "FlareBar deployment finished" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FlareBar 部署完成"
+          }
+        }
+      }
+    },
+    "Deployment is live" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "部署已上线"
+          }
+        }
+      }
+    },
+    "FlareBar deployment failed" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FlareBar 部署失败"
+          }
+        }
+      }
+    },
+    "Close to the file-count limit (80%% of 20,000): %lld files now" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "接近文件数上限（80%%/20,000）：当前 %lld 个文件"
+          }
+        }
+      }
+    },
+    "Could not start the unzip process: %@" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法启动解压进程：%@"
+          }
+        }
+      }
+    },
+    "Unknown error" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未知错误"
+          }
+        }
+      }
+    },
+    "Rate-limited by Cloudflare; polling resumes automatically." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已被 Cloudflare 限流，稍后自动恢复。"
+          }
+        }
+      }
+    },
+    "Temporarily unable to refresh; polling resumes automatically." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暂时无法更新，稍后自动恢复。"
+          }
+        }
+      }
+    },
+    "An unknown error occurred; try again later." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "出现未知错误，请稍后重试。"
+          }
+        }
+      }
+    },
+    "Canceled" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已取消"
+          }
+        }
+      }
+    },
+    "Could not register the login item. Move FlareBar.app to /Applications and try again." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "登录项注册失败。把 FlareBar.app 放到 /Applications 后再试。"
+          }
+        }
+      }
+    },
+    "The account was revoked or its credentials are unusable." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "账号已撤销或凭据不可用。"
+          }
+        }
+      }
+    },
+    "The account id returned by Cloudflare has an unexpected format (expected 32 hex characters): %@. Nothing was saved." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cloudflare 返回的 account id 格式无效（应为 32 位十六进制）：%@。未保存。"
+          }
+        }
+      }
+    },
+    "The token is wrong or expired. Create a new one and paste it." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Token 不对或已过期，请重新创建并粘贴。"
+          }
+        }
+      }
+    },
+    "The token lacks Pages Read or Account Settings Read. Grant them and recreate the token." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Token 缺少 Pages Read 或 Account Settings Read 权限，请回去勾选后重建。"
+          }
+        }
+      }
+    },
+    "Rate-limited by Cloudflare; try again later." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已被 Cloudflare 限流，请稍后重试。"
+          }
+        }
+      }
+    },
+    "The network is unreachable (offline or timed out)." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "网络不可达（离线或超时）。"
+          }
+        }
+      }
+    },
+    "Cloudflare API error: %@" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cloudflare API 错误：%@"
+          }
+        }
+      }
+    },
+    "FlareBar direct upload, %lld files" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "FlareBar direct upload, %lld file"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "FlareBar direct upload, %lld files"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FlareBar 直传 %lld 个文件"
+          }
+        }
+      }
+    },
+    "Operation failed" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "操作失败"
+          }
+        }
+      }
+    },
+    "Another operation is already running; try again later." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在执行另一项操作，稍后再试。"
+          }
+        }
+      }
+    },
+    "Confirmation is required before this can continue." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "需要确认后才能继续。"
+          }
+        }
+      }
+    },
+    "No usable token for this account" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "该账号无可用 token"
+          }
+        }
+      }
+    },
+    "The project does not exist or has not synced yet" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "项目不存在或尚未同步"
+          }
+        }
+      }
+    },
+    "This action is not available for this deployment" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "该部署不能执行此操作"
+          }
+        }
+      }
+    },
+    "This historical deployment can no longer be rolled back." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "该历史部署已不可回滚。"
+          }
+        }
+      }
+    },
+    "Deployment not found" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "找不到部署"
+          }
+        }
+      }
+    },
+    "The production deployment has changed; pick the rollback target again in the project detail." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "生产部署已变化，请在项目详情重新选择回滚版本。"
+          }
+        }
+      }
+    },
+    "The project name \"%@\" is taken; choose another." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "项目名「%@」已被占用，请换一个。"
+          }
+        }
+      }
+    },
+    "Invalid project name: %@" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "项目名不合法：%@"
+          }
+        }
+      }
+    },
+    "The token lacks Cloudflare Pages Edit permission: edit the token in Cloudflare and change Cloudflare Pages from Read to Edit (no need to recreate it)" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Token 缺少 Cloudflare Pages Edit 权限：在 Cloudflare 编辑该 token，把 Cloudflare Pages 从 Read 改为 Edit（无需重建）"
+          }
+        }
+      }
+    },
+    "The project name cannot be empty." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "项目名不能为空。"
+          }
+        }
+      }
+    },
+    "The project name is at most %lld characters." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "项目名最长 %lld 个字符。"
+          }
+        }
+      }
+    },
+    "The project name may only contain lowercase letters, digits and hyphens." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "项目名只能包含小写字母、数字和连字符。"
+          }
+        }
+      }
+    },
+    "The project name cannot start or end with a hyphen." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "项目名不能以连字符开头或结尾。"
+          }
+        }
+      }
+    },
+    "Create a read-only token: monitoring only (Pages Read + Account Settings Read)" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "创建只读 token：只看状态（Pages Read + Account Settings Read）"
+          }
+        }
+      }
+    },
+    "Create a deploy-capable token: deploy / roll back / retry (Pages Edit + Account Settings Read)" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "创建可部署 token：部署 / 回滚 / 重试（Pages Edit + Account Settings Read）"
+          }
+        }
+      }
+    },
+    "FlareBar shows the deployment status of your Cloudflare Pages projects in the menu bar, and can deploy a dropped folder directly. No Cloudflare token yet: create one with either link below and paste it — for monitoring only choose Pages Read + Account Settings Read; for deploy / roll back / retry choose Pages Edit. The token is stored only in this Mac's Keychain and is only sent to api.cloudflare.com." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FlareBar 在菜单栏显示 Cloudflare Pages 项目的部署状态，也能把文件夹拖进来直接部署。尚未录入 Cloudflare token：用下方任一链接创建后粘贴——只看状态选 Pages Read + Account Settings Read，要部署 / 回滚 / 重试选 Pages Edit。token 只保存在本机 Keychain，只会发给 api.cloudflare.com。"
+          }
+        }
+      }
+    },
+    "No Cloudflare token yet. Create one with either link below and paste it — for monitoring only choose Pages Read + Account Settings Read; for deploy / roll back / retry choose Pages Edit. Stored only in this Mac's Keychain and sent only to api.cloudflare.com." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "尚未录入 Cloudflare token。用下方任一链接创建后粘贴——只看状态选 Pages Read + Account Settings Read，要部署 / 回滚 / 重试选 Pages Edit。仅保存在本机 Keychain，只发往 api.cloudflare.com。"
+          }
+        }
+      }
+    },
+    "The current token is invalid or expired. Create a new token and paste it: for monitoring only choose Pages Read + Account Settings Read; for deploy / roll back / retry choose Pages Edit." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "当前 token 已失效或过期。请重新创建 token 并粘贴：只看状态选 Pages Read + Account Settings Read，要部署 / 回滚 / 重试选 Pages Edit。"
+          }
+        }
+      }
+    },
+    "Accounts are connected, but there are no Pages projects yet. Create one in the Cloudflare Dashboard → Workers & Pages, then refresh." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已接入账号，但还没有 Pages 项目。到 Cloudflare Dashboard → Workers & Pages 新建后再刷新。"
+          }
+        }
+      }
+    },
+    "If the permissions are not pre-checked: under Account choose Cloudflare Pages → Read (Edit if you want to deploy) and Account Settings → Read; scope it to all accounts or the target one." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "若打开后权限未预勾：Account 权限选 Cloudflare Pages → Read（要部署就选 Edit），以及 Account Settings → Read；账号范围选全部或目标账号。"
+          }
+        }
+      }
+    },
+    "You can add a second token anytime; Pages Read + Account Settings Read is enough to watch the list, deploy / roll back / retry needs Pages Edit." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可随时追加第二个 token；Pages Read + Account Settings Read 即可看列表，部署 / 回滚 / 重试需要 Pages Edit。"
+          }
+        }
+      }
+    },
+    "Restoring saved accounts…" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在恢复已保存的账号…"
+          }
+        }
+      }
+    },
+    "Fetching projects…" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在拉取项目…"
+          }
+        }
+      }
+    },
+    "Validating…" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "验证中…"
+          }
+        }
+      }
+    },
+    "Save to Keychain" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存到 Keychain"
+          }
+        }
+      }
+    },
+    "Validating token…" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在验证 token…"
+          }
+        }
+      }
+    },
+    "Could not write the token to the Keychain (OSStatus %lld). The token was verified with Cloudflare: allow FlareBar in Keychain Access and try again." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法把 token 写入 Keychain（OSStatus %lld）。token 已通过 Cloudflare 验证：请在「钥匙串访问」里允许 FlareBar 后重试。"
+          }
+        }
+      }
+    },
+    "Could not delete the token from the Keychain (OSStatus %lld). The account is removed for now, but it may come back the next time FlareBar starts; if it does, revoke it then, or delete the entry in Keychain Access." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法从 Keychain 删除 token（OSStatus %lld）。账号现已移除，但可能在下次启动 FlareBar 时回来；届时再撤销即可，或到「钥匙串访问」里删除该条目。"
+          }
+        }
+      }
+    },
+    "Could not delete the token from the Keychain. The account is removed for now, but it may come back the next time FlareBar starts; if it does, revoke it then, or delete the entry in Keychain Access." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法从 Keychain 删除 token。账号现已移除，但可能在下次启动 FlareBar 时回来；届时再撤销即可，或到「钥匙串访问」里删除该条目。"
+          }
+        }
+      }
+    },
+    "The token is invalid or the network failed; check and try again." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Token 无效或网络失败，请检查后重试。"
+          }
+        }
+      }
+    },
+    "The token is valid but has no accessible accounts. The most likely cause is a missing Account Settings Read permission (GET /accounts requires it). Recreate the token with the links below." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Token 有效，但没有可访问的账号。最可能原因是 token 缺少 Account Settings Read（GET /accounts 需要该权限）。请用下方链接重建并勾选。"
+          }
+        }
+      }
+    },
+    "Connected to %lld accounts: %@" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Connected to %lld account: %@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Connected to %lld accounts: %@"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已接入 %lld 个账号：%@"
+          }
+        }
+      }
+    },
+    "Preparing (hashing / diffing)…" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "准备中（哈希/查缺）…"
+          }
+        }
+      }
+    },
+    "Submitting deployment…" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "提交部署…"
+          }
+        }
+      }
+    },
+    "Uploading" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上传中"
+          }
+        }
+      }
+    },
+    "Deployment finished" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "部署完成"
+          }
+        }
+      }
+    },
+    "Deployment failed: %@" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "部署失败：%@"
+          }
+        }
+      }
+    },
+    "Upload canceled" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上传已取消"
+          }
+        }
+      }
+    },
+    "Drop or click to choose a folder / files / zip" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拖入或点击选择文件夹 / 文件 / zip"
+          }
+        }
+      }
+    },
+    "Drop or click to choose a folder / files / zip to deploy to %@" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拖入或点击选择文件夹 / 文件 / zip 上传到 %@"
+          }
+        }
+      }
+    },
+    "Upload %@" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上传 %@"
+          }
+        }
+      }
+    },
+    "Deploy to %@" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上传到 %@"
+          }
+        }
+      }
+    },
+    "The directory contains functions/ — direct upload does not build Functions; deploy with wrangler instead." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目录含 functions/——直传不编译 Functions，请改用 wrangler 部署。"
+          }
+        }
+      }
+    },
+    "Too many files (limit is 20,000; %lld now)." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "文件数超过 20,000 上限（当前 %lld）。"
+          }
+        }
+      }
+    },
+    "Path too long (>512 characters): %@" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "路径过长（>512 字符）：%@"
+          }
+        }
+      }
+    },
+    "Path conflict inside the dropped content: %@" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拖入内容路径冲突：%@"
+          }
+        }
+      }
+    },
+    "Unzipping failed: %@" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "zip 解压失败：%@"
+          }
+        }
+      }
+    },
+    "Could not read the file (it may have been moved or deleted): %@" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "文件读取失败（可能已被移动/删除）：%@"
+          }
+        }
+      }
+    },
+    "The dropped content is empty (no files to upload)." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拖入内容为空（没有可上传的文件）。"
+          }
+        }
+      }
+    },
+    "FlareBar cannot upload %@: it is not a regular file (named pipe, socket or device). Remove it from the dropped content and try again." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法上传 %@：它不是普通文件（命名管道、socket 或设备）。请从拖入的内容里移除后重试。"
+          }
+        }
+      }
+    },
+    "Close to the per-file limit (80%% of 25 MiB): %@ (%@)" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "接近单文件上限（80%%/25 MiB）：%@（%@）"
+          }
+        }
+      }
+    },
+    "Close to the path-length limit (80%% of 512): %@ (%lld characters)" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "接近路径长度上限（80%%/512）：%@（%lld 字符）"
+          }
+        }
+      }
+    },
+    "Incomplete asset upload: %lld/%lld succeeded, failed keys: %@" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "资产上传不完整：成功 %lld/%lld，失败 key：%@"
+          }
+        }
+      }
+    },
+    "File exceeds the 25 MiB limit: %@ (%@)" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "文件超过 25 MiB 上限：%@（%@）"
+          }
+        }
+      }
+    },
+    "%@ / %@ · buckets %lld/%lld" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ / %@ · 分块 %lld/%lld"
+          }
+        }
+      }
+    },
+    "Uploading…" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在上传…"
+          }
+        }
+      }
+    },
+    "Uploading %@…" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在上传 %@…"
+          }
+        }
+      }
+    },
+    "%@ and %lld more" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 及另外 %lld 项"
+          }
+        }
+      }
+    },
+    "Credentials need attention. Click to open FlareBar." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "凭据需要处理。点按打开 FlareBar。"
+          }
+        }
+      }
+    },
+    "All %lld projects are deployed." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "全部 %lld 个项目部署正常。"
+          }
+        }
+      }
+    },
+    "%lld of %lld projects need attention." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld 个项目（共 %2$lld 个）需要处理。"
+          }
+        }
+      }
+    },
+    "No projects yet. Click to add one." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "还没有项目。点按添加。"
+          }
+        }
+      }
+    },
+    "deployed" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已部署"
+          }
+        }
+      }
+    },
+    "building" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "构建中"
+          }
+        }
+      }
+    },
+    "failed" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "失败"
+          }
+        }
+      }
+    },
+    "idle" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "空闲"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

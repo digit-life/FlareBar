@@ -1,0 +1,48 @@
+# PR 与 main 推送的校验：构建、单元测试、发版脚本测试、无签名的 .app 编译检查。
+# 不读取任何 secret。
+# runner：仓库私有期间用自托管 flarebar-ci（GitHub-hosted macOS 对私有仓库按 10 倍分钟数计费）；
+# 仓库公开后表达式自动改用 GitHub-hosted macos-26。注意 fork PR 可以改这一行：真正的隔离靠
+# 公开前从仓库移除自托管 runner 注册，并开启「fork PR 需审批后才运行」。
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ${{ github.event.repository.private && 'flarebar-ci' || 'macos-26' }}
+    timeout-minutes: 20
+    steps:
+      # 自托管 runner 会把用户 ~/.gitconfig 带进 checkout。若其中有把 github.com
+      # 改写到公司镜像的 url.insteadOf，fetch 会打到不存在的仓库。本 step 忽略
+      # 系统/用户 gitconfig，只留空文件给 checkout 写 safe.directory。
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        env:
+          GIT_CONFIG_SYSTEM: /dev/null
+          GIT_CONFIG_GLOBAL: ${{ runner.temp }}/gha.gitconfig
+        with:
+          persist-credentials: false
+
+      - name: Toolchain
+        run: xcodebuild -version && swift --version
+
+      - name: Build
+        run: swift build
+
+      - name: Unit tests
+        run: swift test
+
+      - name: Release script tests
+        run: ./scripts/test-release-scripts.sh
+
+      - name: App bundle compile check (unsigned)
+        run: UNSIGNED_BUILD=1 ./scripts/make-app.sh release

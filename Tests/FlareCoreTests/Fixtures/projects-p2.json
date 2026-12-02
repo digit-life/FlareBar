@@ -1,0 +1,715 @@
+{
+  "result": [
+    {
+      "id": "0000000f-0000-4000-8000-00000000000f",
+      "name": "demo-site-7",
+      "subdomain": "demo-site-7.pages.dev",
+      "domains": [
+        "demo-site-7.pages.dev"
+      ],
+      "build_config": {
+        "web_analytics_tag": null,
+        "web_analytics_token": null
+      },
+      "deployment_configs": {
+        "preview": {
+          "env_vars": null,
+          "fail_open": true,
+          "always_use_latest_compatibility_date": false,
+          "compatibility_date": "2026-08-17",
+          "compatibility_flags": [],
+          "build_image_major_version": 3,
+          "usage_model": "standard"
+        },
+        "production": {
+          "env_vars": null,
+          "fail_open": true,
+          "always_use_latest_compatibility_date": false,
+          "compatibility_date": "2026-08-17",
+          "compatibility_flags": [],
+          "build_image_major_version": 3,
+          "usage_model": "standard"
+        }
+      },
+      "latest_deployment": {
+        "id": "00000010-0000-4000-8000-000000000010",
+        "short_id": "00000010",
+        "project_id": "0000000f-0000-4000-8000-00000000000f",
+        "project_name": "demo-site-7",
+        "environment": "production",
+        "url": "https://00000010.demo-site-7.pages.dev",
+        "created_on": "2026-08-17T10:46:22.872568Z",
+        "modified_on": "2026-08-17T10:46:24.015876Z",
+        "latest_stage": {
+          "name": "deploy",
+          "started_on": null,
+          "ended_on": "2026-08-17T10:46:24.015876Z",
+          "status": "success"
+        },
+        "deployment_trigger": {
+          "type": "ad_hoc",
+          "metadata": {
+            "branch": "main",
+            "commit_hash": "0000000000000000000000000000000000000003",
+            "commit_message": "Synthetic commit message 9",
+            "commit_dirty": true
+          }
+        },
+        "stages": [
+          {
+            "name": "queued",
+            "started_on": "2026-08-17T10:46:22.872568Z",
+            "ended_on": null,
+            "status": "active"
+          },
+          {
+            "name": "initialize",
+            "started_on": null,
+            "ended_on": null,
+            "status": "idle"
+          },
+          {
+            "name": "clone_repo",
+            "started_on": null,
+            "ended_on": null,
+            "status": "idle"
+          },
+          {
+            "name": "build",
+            "started_on": null,
+            "ended_on": null,
+            "status": "idle"
+          },
+          {
+            "name": "deploy",
+            "started_on": null,
+            "ended_on": "2026-08-17T10:46:24.015876Z",
+            "status": "success"
+          }
+        ],
+        "build_config": {
+          "build_command": null,
+          "destination_dir": null,
+          "build_caching": null,
+          "root_dir": null,
+          "web_analytics_tag": null,
+          "web_analytics_token": null
+        },
+        "env_vars": {},
+        "compatibility_date": "2026-08-17",
+        "compatibility_flags": [],
+        "build_image_major_version": 3,
+        "usage_model": null,
+        "aliases": null,
+        "is_skipped": false,
+        "production_branch": "main",
+        "uses_functions": false
+      },
+      "canonical_deployment": {
+        "id": "00000010-0000-4000-8000-000000000010",
+        "short_id": "00000010",
+        "project_id": "0000000f-0000-4000-8000-00000000000f",
+        "project_name": "demo-site-7",
+        "environment": "production",
+        "url": "https://00000010.demo-site-7.pages.dev",
+        "created_on": "2026-08-17T10:46:22.872568Z",
+        "modified_on": "2026-08-17T10:46:24.015876Z",
+        "latest_stage": {
+          "name": "deploy",
+          "started_on": null,
+          "ended_on": "2026-08-17T10:46:24.015876Z",
+          "status": "success"
+        },
+        "deployment_trigger": {
+          "type": "ad_hoc",
+          "metadata": {
+            "branch": "main",
+            "commit_hash": "0000000000000000000000000000000000000003",
+            "commit_message": "Synthetic commit message 10",
+            "commit_dirty": true
+          }
+        },
+        "stages": [
+          {
+            "name": "queued",
+            "started_on": "2026-08-17T10:46:22.872568Z",
+            "ended_on": null,
+            "status": "active"
+          },
+          {
+            "name": "initialize",
+            "started_on": null,
+            "ended_on": null,
+            "status": "idle"
+          },
+          {
+            "name": "clone_repo",
+            "started_on": null,
+            "ended_on": null,
+            "status": "idle"
+          },
+          {
+            "name": "build",
+            "started_on": null,
+            "ended_on": null,
+            "status": "idle"
+          },
+          {
+            "name": "deploy",
+            "started_on": null,
+            "ended_on": "2026-08-17T10:46:24.015876Z",
+            "status": "success"
+          }
+        ],
+        "build_config": {
+          "build_command": null,
+          "destination_dir": null,
+          "build_caching": null,
+          "root_dir": null,
+          "web_analytics_tag": null,
+          "web_analytics_token": null
+        },
+        "env_vars": {},
+        "compatibility_date": "2026-08-17",
+        "compatibility_flags": [],
+        "build_image_major_version": 3,
+        "usage_model": null,
+        "aliases": null,
+        "is_skipped": false,
+        "production_branch": "main",
+        "uses_functions": false
+      },
+      "created_on": "2026-08-17T10:46:07.124354Z",
+      "production_branch": "main",
+      "production_script_name": "pages-worker--1011-production",
+      "preview_script_name": "pages-worker--1012-preview",
+      "uses_functions": false,
+      "framework": "",
+      "framework_version": ""
+    },
+    {
+      "id": "00000011-0000-4000-8000-000000000011",
+      "name": "demo-site-8",
+      "subdomain": "demo-site-8.pages.dev",
+      "domains": [
+        "demo-site-8.pages.dev"
+      ],
+      "source": {
+        "type": "github",
+        "config": {
+          "owner": "example-org",
+          "owner_id": "100001",
+          "repo_name": "demo-site-9",
+          "repo_id": "100002",
+          "production_branch": "main",
+          "pr_comments_enabled": true,
+          "deployments_enabled": true,
+          "production_deployments_enabled": true,
+          "preview_deployment_setting": "all",
+          "preview_branch_includes": [
+            "*"
+          ],
+          "preview_branch_excludes": [],
+          "path_includes": [
+            "*"
+          ],
+          "path_excludes": []
+        }
+      },
+      "build_config": {
+        "build_command": "npm run build",
+        "destination_dir": "dist",
+        "root_dir": "",
+        "web_analytics_tag": null,
+        "web_analytics_token": null
+      },
+      "deployment_configs": {
+        "preview": {
+          "env_vars": null,
+          "fail_open": true,
+          "always_use_latest_compatibility_date": false,
+          "compatibility_date": "2025-12-07",
+          "compatibility_flags": [],
+          "build_image_major_version": 3,
+          "usage_model": "standard"
+        },
+        "production": {
+          "env_vars": {
+            "NPM_FLAGS": {
+              "type": "plain_text",
+              "value": "example"
+            },
+            "SKIP_INSTALL": {
+              "type": "plain_text",
+              "value": "example"
+            }
+          },
+          "fail_open": true,
+          "always_use_latest_compatibility_date": false,
+          "compatibility_date": "2025-12-07",
+          "compatibility_flags": [],
+          "build_image_major_version": 3,
+          "usage_model": "standard"
+        }
+      },
+      "latest_deployment": {
+        "id": "00000012-0000-4000-8000-000000000012",
+        "short_id": "00000012",
+        "project_id": "00000011-0000-4000-8000-000000000011",
+        "project_name": "demo-site-8",
+        "environment": "production",
+        "url": "https://00000012.demo-site-8.pages.dev",
+        "created_on": "2026-07-09T17:45:58.868703Z",
+        "modified_on": "2026-07-09T17:47:37.518186Z",
+        "latest_stage": {
+          "name": "deploy",
+          "started_on": "2026-07-09T17:47:25.093576Z",
+          "ended_on": "2026-07-09T17:47:37.518186Z",
+          "status": "success"
+        },
+        "deployment_trigger": {
+          "type": "github:push",
+          "metadata": {
+            "branch": "main",
+            "commit_hash": "0000000000000000000000000000000000000004",
+            "commit_message": "Synthetic commit message 11",
+            "commit_dirty": false
+          }
+        },
+        "stages": [
+          {
+            "name": "queued",
+            "started_on": "2026-07-09T17:45:59.146051Z",
+            "ended_on": "2026-07-09T17:45:59.151437Z",
+            "status": "success"
+          },
+          {
+            "name": "initialize",
+            "started_on": "2026-07-09T17:45:59.151437Z",
+            "ended_on": "2026-07-09T17:46:01.310482Z",
+            "status": "success"
+          },
+          {
+            "name": "clone_repo",
+            "started_on": "2026-07-09T17:46:01.310482Z",
+            "ended_on": "2026-07-09T17:46:02.987687Z",
+            "status": "success"
+          },
+          {
+            "name": "build",
+            "started_on": "2026-07-09T17:46:02.987687Z",
+            "ended_on": "2026-07-09T17:47:25.093576Z",
+            "status": "success"
+          },
+          {
+            "name": "deploy",
+            "started_on": "2026-07-09T17:47:25.093576Z",
+            "ended_on": "2026-07-09T17:47:37.518186Z",
+            "status": "success"
+          }
+        ],
+        "build_config": {
+          "build_command": "npm run build",
+          "destination_dir": "dist",
+          "build_caching": null,
+          "root_dir": "",
+          "web_analytics_tag": null,
+          "web_analytics_token": null
+        },
+        "source": {
+          "type": "github",
+          "config": {
+            "owner": "example-org",
+            "repo_name": "demo-site-9",
+            "production_branch": "main",
+            "pr_comments_enabled": false
+          }
+        },
+        "env_vars": {
+          "NPM_FLAGS": {
+            "type": "plain_text",
+            "value": "example"
+          },
+          "SKIP_INSTALL": {
+            "type": "plain_text",
+            "value": "example"
+          }
+        },
+        "compatibility_date": "2025-12-07",
+        "compatibility_flags": [],
+        "build_image_major_version": 3,
+        "usage_model": null,
+        "aliases": null,
+        "is_skipped": false,
+        "production_branch": "main",
+        "uses_functions": false
+      },
+      "canonical_deployment": {
+        "id": "00000012-0000-4000-8000-000000000012",
+        "short_id": "00000012",
+        "project_id": "00000011-0000-4000-8000-000000000011",
+        "project_name": "demo-site-8",
+        "environment": "production",
+        "url": "https://00000012.demo-site-8.pages.dev",
+        "created_on": "2026-07-09T17:45:58.868703Z",
+        "modified_on": "2026-07-09T17:47:37.518186Z",
+        "latest_stage": {
+          "name": "deploy",
+          "started_on": "2026-07-09T17:47:25.093576Z",
+          "ended_on": "2026-07-09T17:47:37.518186Z",
+          "status": "success"
+        },
+        "deployment_trigger": {
+          "type": "github:push",
+          "metadata": {
+            "branch": "main",
+            "commit_hash": "0000000000000000000000000000000000000004",
+            "commit_message": "Synthetic commit message 12",
+            "commit_dirty": false
+          }
+        },
+        "stages": [
+          {
+            "name": "queued",
+            "started_on": "2026-07-09T17:45:59.146051Z",
+            "ended_on": "2026-07-09T17:45:59.151437Z",
+            "status": "success"
+          },
+          {
+            "name": "initialize",
+            "started_on": "2026-07-09T17:45:59.151437Z",
+            "ended_on": "2026-07-09T17:46:01.310482Z",
+            "status": "success"
+          },
+          {
+            "name": "clone_repo",
+            "started_on": "2026-07-09T17:46:01.310482Z",
+            "ended_on": "2026-07-09T17:46:02.987687Z",
+            "status": "success"
+          },
+          {
+            "name": "build",
+            "started_on": "2026-07-09T17:46:02.987687Z",
+            "ended_on": "2026-07-09T17:47:25.093576Z",
+            "status": "success"
+          },
+          {
+            "name": "deploy",
+            "started_on": "2026-07-09T17:47:25.093576Z",
+            "ended_on": "2026-07-09T17:47:37.518186Z",
+            "status": "success"
+          }
+        ],
+        "build_config": {
+          "build_command": "npm run build",
+          "destination_dir": "dist",
+          "build_caching": null,
+          "root_dir": "",
+          "web_analytics_tag": null,
+          "web_analytics_token": null
+        },
+        "source": {
+          "type": "github",
+          "config": {
+            "owner": "example-org",
+            "repo_name": "demo-site-9",
+            "production_branch": "main",
+            "pr_comments_enabled": false
+          }
+        },
+        "env_vars": {
+          "NPM_FLAGS": {
+            "type": "plain_text",
+            "value": "example"
+          },
+          "SKIP_INSTALL": {
+            "type": "plain_text",
+            "value": "example"
+          }
+        },
+        "compatibility_date": "2025-12-07",
+        "compatibility_flags": [],
+        "build_image_major_version": 3,
+        "usage_model": null,
+        "aliases": null,
+        "is_skipped": false,
+        "production_branch": "main",
+        "uses_functions": false
+      },
+      "created_on": "2026-03-03T12:32:04.527983Z",
+      "production_branch": "main",
+      "production_script_name": "pages-worker--1013-production",
+      "preview_script_name": "pages-worker--1014-preview",
+      "uses_functions": false,
+      "framework": "",
+      "framework_version": ""
+    },
+    {
+      "id": "00000013-0000-4000-8000-000000000013",
+      "name": "demo-site-9",
+      "subdomain": "demo-site-9.pages.dev",
+      "domains": [
+        "demo-site-9.pages.dev"
+      ],
+      "source": {
+        "type": "github",
+        "config": {
+          "owner": "example-org-2",
+          "owner_id": "100003",
+          "repo_name": "demo-site-9",
+          "repo_id": "100002",
+          "production_branch": "main",
+          "pr_comments_enabled": true,
+          "deployments_enabled": true,
+          "production_deployments_enabled": true,
+          "preview_deployment_setting": "all",
+          "preview_branch_includes": [
+            "*"
+          ],
+          "preview_branch_excludes": [],
+          "path_includes": [
+            "*"
+          ],
+          "path_excludes": []
+        }
+      },
+      "build_config": {
+        "build_command": "npm run build",
+        "destination_dir": "dist",
+        "root_dir": "",
+        "web_analytics_tag": null,
+        "web_analytics_token": null
+      },
+      "deployment_configs": {
+        "preview": {
+          "env_vars": null,
+          "fail_open": true,
+          "always_use_latest_compatibility_date": false,
+          "compatibility_date": "2025-12-07",
+          "compatibility_flags": [],
+          "build_image_major_version": 3,
+          "usage_model": "standard"
+        },
+        "production": {
+          "env_vars": {
+            "NPM_FLAGS": {
+              "type": "plain_text",
+              "value": "example"
+            },
+            "SKIP_INSTALL": {
+              "type": "plain_text",
+              "value": "example"
+            }
+          },
+          "fail_open": true,
+          "always_use_latest_compatibility_date": false,
+          "compatibility_date": "2025-12-07",
+          "compatibility_flags": [],
+          "build_image_major_version": 3,
+          "usage_model": "standard"
+        }
+      },
+      "latest_deployment": {
+        "id": "00000014-0000-4000-8000-000000000014",
+        "short_id": "00000014",
+        "project_id": "00000013-0000-4000-8000-000000000013",
+        "project_name": "demo-site-9",
+        "environment": "production",
+        "url": "https://00000014.demo-site-9.pages.dev",
+        "created_on": "2026-01-21T09:02:53.481674Z",
+        "modified_on": "2026-01-21T09:04:15.004176Z",
+        "latest_stage": {
+          "name": "deploy",
+          "started_on": "2026-01-21T09:04:05.476416Z",
+          "ended_on": "2026-01-21T09:04:15.004176Z",
+          "status": "success"
+        },
+        "deployment_trigger": {
+          "type": "github:push",
+          "metadata": {
+            "branch": "main",
+            "commit_hash": "0000000000000000000000000000000000000005",
+            "commit_message": "Synthetic commit message 13",
+            "commit_dirty": false
+          }
+        },
+        "stages": [
+          {
+            "name": "queued",
+            "started_on": "2026-01-21T09:02:53.575524Z",
+            "ended_on": "2026-01-21T09:02:53.575524Z",
+            "status": "success"
+          },
+          {
+            "name": "initialize",
+            "started_on": "2026-01-21T09:02:53.575524Z",
+            "ended_on": "2026-01-21T09:03:03.183735Z",
+            "status": "success"
+          },
+          {
+            "name": "clone_repo",
+            "started_on": "2026-01-21T09:03:03.183735Z",
+            "ended_on": "2026-01-21T09:03:04.933682Z",
+            "status": "success"
+          },
+          {
+            "name": "build",
+            "started_on": "2026-01-21T09:03:04.933682Z",
+            "ended_on": "2026-01-21T09:04:05.476416Z",
+            "status": "success"
+          },
+          {
+            "name": "deploy",
+            "started_on": "2026-01-21T09:04:05.476416Z",
+            "ended_on": "2026-01-21T09:04:15.004176Z",
+            "status": "success"
+          }
+        ],
+        "build_config": {
+          "build_command": "npm run build",
+          "destination_dir": "dist",
+          "build_caching": null,
+          "root_dir": "",
+          "web_analytics_tag": null,
+          "web_analytics_token": null
+        },
+        "source": {
+          "type": "github",
+          "config": {
+            "owner": "example-org-2",
+            "repo_name": "demo-site-9",
+            "production_branch": "main",
+            "pr_comments_enabled": false
+          }
+        },
+        "env_vars": {
+          "NPM_FLAGS": {
+            "type": "plain_text",
+            "value": "example"
+          },
+          "SKIP_INSTALL": {
+            "type": "plain_text",
+            "value": "example"
+          }
+        },
+        "compatibility_date": "2025-12-07",
+        "compatibility_flags": [],
+        "build_image_major_version": 3,
+        "usage_model": null,
+        "aliases": null,
+        "is_skipped": false,
+        "production_branch": "main",
+        "uses_functions": false
+      },
+      "canonical_deployment": {
+        "id": "00000014-0000-4000-8000-000000000014",
+        "short_id": "00000014",
+        "project_id": "00000013-0000-4000-8000-000000000013",
+        "project_name": "demo-site-9",
+        "environment": "production",
+        "url": "https://00000014.demo-site-9.pages.dev",
+        "created_on": "2026-01-21T09:02:53.481674Z",
+        "modified_on": "2026-01-21T09:04:15.004176Z",
+        "latest_stage": {
+          "name": "deploy",
+          "started_on": "2026-01-21T09:04:05.476416Z",
+          "ended_on": "2026-01-21T09:04:15.004176Z",
+          "status": "success"
+        },
+        "deployment_trigger": {
+          "type": "github:push",
+          "metadata": {
+            "branch": "main",
+            "commit_hash": "0000000000000000000000000000000000000005",
+            "commit_message": "Synthetic commit message 14",
+            "commit_dirty": false
+          }
+        },
+        "stages": [
+          {
+            "name": "queued",
+            "started_on": "2026-01-21T09:02:53.575524Z",
+            "ended_on": "2026-01-21T09:02:53.575524Z",
+            "status": "success"
+          },
+          {
+            "name": "initialize",
+            "started_on": "2026-01-21T09:02:53.575524Z",
+            "ended_on": "2026-01-21T09:03:03.183735Z",
+            "status": "success"
+          },
+          {
+            "name": "clone_repo",
+            "started_on": "2026-01-21T09:03:03.183735Z",
+            "ended_on": "2026-01-21T09:03:04.933682Z",
+            "status": "success"
+          },
+          {
+            "name": "build",
+            "started_on": "2026-01-21T09:03:04.933682Z",
+            "ended_on": "2026-01-21T09:04:05.476416Z",
+            "status": "success"
+          },
+          {
+            "name": "deploy",
+            "started_on": "2026-01-21T09:04:05.476416Z",
+            "ended_on": "2026-01-21T09:04:15.004176Z",
+            "status": "success"
+          }
+        ],
+        "build_config": {
+          "build_command": "npm run build",
+          "destination_dir": "dist",
+          "build_caching": null,
+          "root_dir": "",
+          "web_analytics_tag": null,
+          "web_analytics_token": null
+        },
+        "source": {
+          "type": "github",
+          "config": {
+            "owner": "example-org-2",
+            "repo_name": "demo-site-9",
+            "production_branch": "main",
+            "pr_comments_enabled": false
+          }
+        },
+        "env_vars": {
+          "NPM_FLAGS": {
+            "type": "plain_text",
+            "value": "example"
+          },
+          "SKIP_INSTALL": {
+            "type": "plain_text",
+            "value": "example"
+          }
+        },
+        "compatibility_date": "2025-12-07",
+        "compatibility_flags": [],
+        "build_image_major_version": 3,
+        "usage_model": null,
+        "aliases": null,
+        "is_skipped": false,
+        "production_branch": "main",
+        "uses_functions": false
+      },
+      "created_on": "2025-12-07T13:06:44.417418Z",
+      "production_branch": "main",
+      "production_script_name": "pages-worker--1015-production",
+      "preview_script_name": "pages-worker--1016-preview",
+      "uses_functions": false,
+      "framework": "",
+      "framework_version": ""
+    }
+  ],
+  "success": true,
+  "errors": [],
+  "messages": [],
+  "result_info": {
+    "page": 2,
+    "per_page": 5,
+    "count": 3,
+    "total_count": 8,
+    "total_pages": 2
+  }
+}

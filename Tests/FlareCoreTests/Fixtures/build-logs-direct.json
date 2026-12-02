@@ -1,0 +1,15 @@
+{
+  "result": {
+    "total": 1,
+    "includes_container_logs": false,
+    "data": [
+      {
+        "ts": "2026-10-01T13:00:26.159407Z",
+        "line": "Success: Your site was deployed!"
+      }
+    ]
+  },
+  "success": true,
+  "errors": [],
+  "messages": []
+}

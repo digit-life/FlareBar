@@ -1,0 +1,51 @@
+{
+  "result": {
+    "total": 10,
+    "includes_container_logs": true,
+    "data": [
+      {
+        "ts": "2026-01-21T08:14:08.822494Z",
+        "line": "Cloning repository..."
+      },
+      {
+        "ts": "2026-01-21T08:14:09.546665Z",
+        "line": "From https://github.com/example-org/example-repo-1"
+      },
+      {
+        "ts": "2026-01-21T08:14:09.547131Z",
+        "line": " * branch            0000000000000000000000000000000000000001 -> FETCH_HEAD"
+      },
+      {
+        "ts": "2026-01-21T08:14:09.547263Z",
+        "line": ""
+      },
+      {
+        "ts": "2026-01-21T08:14:09.581041Z",
+        "line": "HEAD is now at 0000001 Synthetic commit message 1"
+      },
+      {
+        "ts": "2026-01-21T08:14:09.58148Z",
+        "line": ""
+      },
+      {
+        "ts": "2026-01-21T08:14:09.65034Z",
+        "line": "Using v2 root directory strategy"
+      },
+      {
+        "ts": "2026-01-21T08:14:09.650828Z",
+        "line": "Success: Finished cloning repository files"
+      },
+      {
+        "ts": "2026-01-21T08:14:09.672138Z",
+        "line": "Executing user command: npm run build"
+      },
+      {
+        "ts": "2026-01-21T08:49:37.717837Z",
+        "line": "Failed: build command exited with code: 1"
+      }
+    ]
+  },
+  "success": true,
+  "errors": [],
+  "messages": []
+}
