@@ -38,8 +38,20 @@ jobs:
       - name: Build
         run: swift build
 
+      # GitHub-hosted macos-26：Swift Testing 默认进程内并行，会饿死 @MainActor
+      # 轮询循环，并触发 swift-testing-helper SIGABRT（freed pointer was not the last
+      # allocation）。`swift test` 的默认 --no-parallel 只约束 SPM 多进程，不会传给
+      # Swift Testing；这里显式传入。自托管 flarebar-ci 保持默认并行。
       - name: Unit tests
-        run: swift test || { echo "::warning::swift test failed; retrying once"; swift test; }
+        run: |
+          extra=()
+          if [ "$RUNNER_ENVIRONMENT" = github-hosted ]; then
+            extra=(--no-parallel)
+          fi
+          swift test "${extra[@]}" || {
+            echo "::warning::swift test failed; retrying once"
+            swift test "${extra[@]}"
+          }
 
       - name: Release script tests
         run: ./scripts/test-release-scripts.sh
