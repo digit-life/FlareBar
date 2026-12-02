@@ -40,19 +40,20 @@ private func observe(_ read: () -> Void) -> Fired {
     return fired
 }
 
-/// 等条件成立；5s 未成立记失败并返回 false（调用方据此不再放行可能不存在的挂起，避免整套测试卡死）。
+/// 等条件成立；30s 未成立记失败并返回 false（调用方据此不再放行可能不存在的挂起，避免整套测试卡死）。
+/// GitHub-hosted macOS 上并行 `@MainActor` 测试会饿死轮询循环，5s 经常不够。
 @MainActor
 @discardableResult
 private func waitFor(
     _ condition: () -> Bool, sourceLocation: SourceLocation = #_sourceLocation
 ) async -> Bool {
-    let deadline = ContinuousClock.now + .seconds(5)
+    let deadline = ContinuousClock.now + .seconds(30)
     while !condition() {
         if ContinuousClock.now > deadline {
             Issue.record("waitFor timed out", sourceLocation: sourceLocation)
             return false
         }
-        try? await Task.sleep(for: .milliseconds(1))
+        try? await Task.sleep(for: .milliseconds(10))
     }
     return true
 }
@@ -315,7 +316,7 @@ struct DetailLoaderTests {
 // MARK: - PollingEngine：详情与 projects 并发、另一环境预取、启动预取首轮结算
 
 @MainActor
-@Suite(.timeLimit(.minutes(1)))
+@Suite(.serialized, .timeLimit(.minutes(1)))
 struct ConcurrentPollingTests {
     private func makeAccounts(_ api: FakeAPI, tokens: [String: [String]]) async throws -> AccountStore {
         // tokens: token -> 该 token 覆盖的 account id

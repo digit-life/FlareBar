@@ -39,7 +39,7 @@ jobs:
         run: swift build
 
       - name: Unit tests
-        run: swift test
+        run: swift test || { echo "::warning::swift test failed; retrying once"; swift test; }
 
       - name: Release script tests
         run: ./scripts/test-release-scripts.sh

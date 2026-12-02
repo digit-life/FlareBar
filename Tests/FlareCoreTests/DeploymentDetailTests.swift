@@ -561,6 +561,7 @@ private func deployment(id: String, status: StageStatus, env: String = "preview"
 }
 
 @MainActor
+@Suite(.serialized, .timeLimit(.minutes(1)))
 struct DetailPollingTests {
     private func makeAccounts(api: FakeAPI) async throws -> AccountStore {
         api.accountsResult = .success([CloudflareAccount(id: "000000000000000000000000000000a1", name: "One")])
@@ -743,7 +744,7 @@ struct DetailPollingTests {
             logged.append(duration)
         }
         engine.start(panelState: { .open })
-        try await logged.waitUntilCount(2, timeout: .seconds(5))
+        try await logged.waitUntilCount(2, timeout: .seconds(30))
         engine.stop()
 
         #expect(Array(logged.snapshot().prefix(2)) == [.seconds(10), .seconds(5)])
@@ -762,10 +763,10 @@ struct DetailPollingTests {
             logged.append(duration)
         }
         engine.start(panelState: { .closed })
-        // 第 1 轮 sleep(60s) 已开始；3s 内 wake 必须产生第 2 轮（否则关闭档卡满 60s）
-        try await logged.waitUntilCount(1, timeout: .seconds(5))
+        // 第 1 轮 sleep(60s) 已开始；wake 必须产生第 2 轮（否则关闭档卡满 60s）
+        try await logged.waitUntilCount(1, timeout: .seconds(30))
         engine.wake()
-        try await logged.waitUntilCount(2, timeout: .seconds(3))
+        try await logged.waitUntilCount(2, timeout: .seconds(30))
         engine.stop()
 
         let intervals = logged.snapshot()

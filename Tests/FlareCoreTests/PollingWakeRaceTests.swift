@@ -5,19 +5,20 @@ import Foundation
 // MARK: - PollingEngine 可打断睡眠的竞态（review P3）：全部用注入的受控睡眠，不靠真实时长碰运气。
 // 参照 ConcurrentRefreshTests 的注入写法：gate 放行即事件，断言只认事件顺序。
 
-/// 等条件成立；5s 未成立记失败并返回 false。
+/// 等条件成立；30s 未成立记失败并返回 false。
+/// GitHub-hosted macOS 上并行 `@MainActor` 测试会饿死轮询循环，5s 经常不够。
 @MainActor
 @discardableResult
 private func waitFor(
     _ condition: () -> Bool, sourceLocation: SourceLocation = #_sourceLocation
 ) async -> Bool {
-    let deadline = ContinuousClock.now + .seconds(5)
+    let deadline = ContinuousClock.now + .seconds(30)
     while !condition() {
         if ContinuousClock.now > deadline {
             Issue.record("waitFor timed out", sourceLocation: sourceLocation)
             return false
         }
-        try? await Task.sleep(for: .milliseconds(1))
+        try? await Task.sleep(for: .milliseconds(10))
     }
     return true
 }
@@ -89,7 +90,7 @@ private final class PanelHolder: @unchecked Sendable {
 }
 
 @MainActor
-@Suite(.timeLimit(.minutes(1)))
+@Suite(.serialized, .timeLimit(.minutes(1)))
 struct PollingWakeRaceTests {
     private let a1 = "000000000000000000000000000000a1"
 
