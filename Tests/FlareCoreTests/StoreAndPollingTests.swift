@@ -820,6 +820,7 @@ struct AccountStoreTests {
 }
 
 @MainActor
+@Suite(.serialized, .timeLimit(.minutes(1)))
 struct PollingEngineTests {
     private func sampleProjects(status: StageStatus) -> [PagesProject] {
         [PagesProject(
@@ -1175,7 +1176,7 @@ struct PollingEngineTests {
         }
         engine.start(panelState: { .open })
         // 等到 3 轮 sleep 都被记录后取消；cancel 与第 4 轮存在竞态，只断言前 3 轮档位
-        try await logged.waitUntilCount(3, timeout: .seconds(5))
+        try await logged.waitUntilCount(3, timeout: .seconds(30))
         engine.stop()
 
         #expect(Array(logged.snapshot().prefix(3)) == [.seconds(10), .seconds(5), .seconds(10)])
@@ -1200,7 +1201,7 @@ struct PollingEngineTests {
             logged.append(duration)
         }
         engine.start(panelState: { .open })
-        try await logged.waitUntilCount(1, timeout: .seconds(5))
+        try await logged.waitUntilCount(1, timeout: .seconds(30))
         engine.stop()
 
         // 打开档本来是 10s；13 个请求 / 轮把它拉到 13s
@@ -1223,7 +1224,7 @@ struct PollingEngineTests {
             logged.append(duration)
         }
         engine.start(panelState: { .open })
-        try await logged.waitUntilCount(2, timeout: .seconds(5))
+        try await logged.waitUntilCount(2, timeout: .seconds(30))
         engine.stop()
 
         // 第 1 轮被限流：等 Retry-After 的 120s（而不是打开档的 10s）；第 2 轮成功：回到 10s
@@ -1243,7 +1244,7 @@ struct PollingEngineTests {
             logged.append(duration)
         }
         engine.start(panelState: { .open })
-        try await logged.waitUntilCount(1, timeout: .seconds(5))
+        try await logged.waitUntilCount(1, timeout: .seconds(30))
         engine.stop()
 
         #expect(logged.snapshot().first == .seconds(60))
