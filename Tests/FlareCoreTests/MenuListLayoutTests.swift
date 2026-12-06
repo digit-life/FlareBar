@@ -8,28 +8,30 @@ struct MenuListLayoutTests {
     }
 
     @Test func allEmptyAccountsHugsWhenUnderThreshold() {
-        // 5 个空账号：5×21 + 5×56 = 385 ≤ 420
-        #expect(MenuListLayout.mode(accountCount: 5, projectCounts: [0, 0, 0, 0, 0]) == .hug)
+        // 2 个空账号：2×28 + 2×148 = 352 ≤ 420
+        #expect(MenuListLayout.mode(accountCount: 2, projectCounts: [0, 0]) == .hug)
     }
 
     @Test func allEmptyAccountsScrollsWhenOverThreshold() {
-        // 6 个空账号：6×21 + 6×56 = 462 > 420
-        #expect(MenuListLayout.mode(accountCount: 6, projectCounts: [0, 0, 0, 0, 0, 0]) == .scroll(height: 420))
+        // 3 个空账号：3×28 + 3×148 = 528 > 420
+        #expect(MenuListLayout.mode(accountCount: 3, projectCounts: [0, 0, 0]) == .scroll(height: 420))
     }
 
     @Test func justBelowThresholdHugs() {
-        // 2 账号、其一空、13 个项目：2×21 + 13×23 + 56 = 397
-        #expect(MenuListLayout.mode(accountCount: 2, projectCounts: [13, 0]) == .hug)
+        // 2 账号、其一空、4 个项目：2×28 + 4×49 + 148 = 400 ≤ 420
+        #expect(MenuListLayout.mode(accountCount: 2, projectCounts: [4, 0]) == .hug)
     }
 
-    @Test func atThresholdHugs() {
-        // 2 账号、其一空、14 个项目：2×21 + 14×23 + 56 = 420
-        #expect(MenuListLayout.mode(accountCount: 2, projectCounts: [14, 0]) == .hug)
+    @Test func typicalSevenProjectsAcrossTwoAccountsHugs() {
+        // 2 账号、7 个项目：2×28 + 7×49 = 399 ≤ 420
+        #expect(MenuListLayout.mode(accountCount: 2, projectCounts: [5, 2]) == .hug)
     }
 
     @Test func justAboveThresholdScrollsAtFixedHeight() {
-        // 2 账号、其一空、15 个项目：2×21 + 15×23 + 56 = 443
-        #expect(MenuListLayout.mode(accountCount: 2, projectCounts: [15, 0]) == .scroll(height: 420))
+        // 2 账号、其一空、5 个项目：2×28 + 5×49 + 148 = 449 > 420
+        #expect(MenuListLayout.mode(accountCount: 2, projectCounts: [5, 0]) == .scroll(height: 420))
+        // 2 账号、8 个项目：2×28 + 8×49 = 448 > 420
+        #expect(MenuListLayout.mode(accountCount: 2, projectCounts: [6, 2]) == .scroll(height: 420))
     }
 }
 

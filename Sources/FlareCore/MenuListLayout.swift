@@ -8,10 +8,11 @@ public enum MenuListLayout {
     }
 
     /// 定高而非 maxHeight：popover 求理想尺寸时不必把上百行全部量一遍。
+    /// 按 Tahoe 48pt 双行项目卡片 + 分组头部与 148pt 空账号卡片估算，超过 420pt 切进 ScrollView。
     private static let maxHeight: CGFloat = 420
-    private static let headerRowHeight: CGFloat = 21
-    private static let projectRowHeight: CGFloat = 23
-    private static let emptyAccountHeight: CGFloat = 56
+    private static let headerRowHeight: CGFloat = 28
+    private static let projectRowHeight: CGFloat = 49
+    private static let emptyAccountHeight: CGFloat = 148
 
     public static func mode(accountCount: Int, projectCounts: [Int]) -> Mode {
         let estimated = CGFloat(accountCount) * headerRowHeight

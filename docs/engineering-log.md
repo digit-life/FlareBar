@@ -8,6 +8,11 @@ original private repository.
 
 ## Unreleased
 
+## 0.7.0 — 2026-12-06
+
+- 界面与文档（#192 / #193）：按 Tahoe Glass Utility 视觉体系完成菜单栏面板、项目详情浮窗、直传流程、首跑/Token 录入、三标签设置窗口与桌面 Widget 全套 UI 重构（macOS 26+ Liquid Glass、macOS 14–15 材质回退、无障碍透明/动效回退与 AppIcon 重绘），并重写面向安装与使用的 README 及配套截图。
+- 发版（0.7.0）：版本号升至 `0.7.0`（build `10`），沿用未公证 / ad-hoc 签名打包切分 `v0.7.0`。
+
 ## 0.6.0 — 2026-12-02
 
 - 公开身份（#188）：README / 发版文档 / 设置「关于」链接 / cask homepage / issue 模板改为 `digit-life/FlareBar`；首发形态为源码构建（未公证），公证与官方 cask 仍见 #187。

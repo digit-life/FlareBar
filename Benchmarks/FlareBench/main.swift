@@ -356,7 +356,7 @@ func runRep(routes: Routes) async throws -> RepResult {
 
     // S2 打开 popover：创建托管控制器 + 首帧
     t = Clock.wallMs()
-    let menu = Surface(MenuContentView(model: model), size: NSSize(width: 340, height: 360))
+    let menu = Surface(MenuContentView(model: model), size: NSSize(width: MenuContentView.width, height: 420))
     model.panelOpen = true
     menu.render()
     r.popoverOpen = Clock.wallMs() - t

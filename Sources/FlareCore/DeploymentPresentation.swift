@@ -42,6 +42,15 @@ public enum RelativeTime {
         formatter.dateTimeStyle = .named
         return formatter.localizedString(for: anchor, relativeTo: now)
     }
+
+    /// 紧凑相对时间（用于项目行与部署卡右上角等宽时间读数，如 `4 min. ago` / `2 hr. ago`）。
+    public static func compactText(for date: Date, now: Date = .now) -> String {
+        let anchor = now.timeIntervalSince(date) < 60 ? now : date
+        let formatter = RelativeDateTimeFormatter()
+        formatter.dateTimeStyle = .named
+        formatter.unitsStyle = .abbreviated
+        return formatter.localizedString(for: anchor, relativeTo: now)
+    }
 }
 
 // MARK: - Worst-status 聚合
