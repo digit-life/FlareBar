@@ -1,5 +1,5 @@
-MARKETING_VERSION = 0.6.0
-CURRENT_PROJECT_VERSION = 9
+MARKETING_VERSION = 0.7.0
+CURRENT_PROJECT_VERSION = 10
 
 // Debug 构建用独立身份（bundle id 与 App Group 带 .dev 后缀），与已安装的正式版互不干扰。
 FLAREBAR_BUNDLE_ID_SUFFIX =

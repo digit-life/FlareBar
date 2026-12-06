@@ -6,6 +6,12 @@ infrastructure) live in [docs/engineering-log.md](docs/engineering-log.md).
 
 ## Unreleased
 
+## 0.7.0 — 2026-12-06
+
+### Changed
+
+- Redesigned the menu bar popover, floating project detail panel, direct-upload flow, onboarding/token entry, 3-tab Settings window (`Accounts`, `General & Shortcuts`, `About`), and desktop widgets with the Tahoe Glass Utility visual system (Liquid Glass on macOS 26+, translucent material fallback on macOS 14–15, Reduce Transparency/Motion support, opaque content cards, 2-line project rows, dark inline failure log terminal, and updated AppIcon without edge fringe).
+
 ## 0.6.0 — 2026-12-02
 
 ### Changed

@@ -1026,6 +1026,66 @@
           }
         }
       }
+    },
+    "Build failed" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "构建失败"
+          }
+        }
+      }
+    },
+    "Building on %@…" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在构建 %@…"
+          }
+        }
+      }
+    },
+    "Building…" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在构建…"
+          }
+        }
+      }
+    },
+    "Direct" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直传"
+          }
+        }
+      }
+    },
+    "Manual upload from FlareBar" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通过 FlareBar 手动上传"
+          }
+        }
+      }
+    },
+    "No production deployment" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暂无生产部署"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

@@ -37,16 +37,25 @@ struct FlareMarkTests {
 
     @Test(arguments: [HealthStatus.green, .orange, .red, .neutral, .blocked])
     func coreCarriesDeploymentStatusColor(status: HealthStatus) throws {
-        for appearance in [aqua, darkAqua] {
-            // 独立写出期望色：不能拿被测映射自己当期望（blocked 必须是灰）
-            var expected: NSColor = switch status {
-            case .red: .systemRed
-            case .orange: .systemOrange
-            case .green: .systemGreen
-            case .neutral, .blocked: .systemGray
-            }
-            appearance.performAsCurrentDrawingAppearance {
-                expected = expected.usingColorSpace(.sRGB)!
+        for (appearance, isDark) in [(aqua, false), (darkAqua, true)] {
+            // 独立写出 Tahoe 期望色：不能拿被测映射自己当期望（blocked 必须是灰）
+            let expected: NSColor = switch status {
+            case .red:
+                isDark
+                    ? NSColor(srgbRed: 1.000, green: 0.271, blue: 0.227, alpha: 1) // #FF453A
+                    : NSColor(srgbRed: 0.863, green: 0.149, blue: 0.149, alpha: 1) // #DC2626
+            case .orange:
+                isDark
+                    ? NSColor(srgbRed: 1.000, green: 0.624, blue: 0.039, alpha: 1) // #FF9F0A
+                    : NSColor(srgbRed: 0.851, green: 0.467, blue: 0.024, alpha: 1) // #D97706
+            case .green:
+                isDark
+                    ? NSColor(srgbRed: 0.188, green: 0.820, blue: 0.345, alpha: 1) // #30D158
+                    : NSColor(srgbRed: 0.086, green: 0.639, blue: 0.290, alpha: 1) // #16A34A
+            case .neutral, .blocked:
+                isDark
+                    ? NSColor(srgbRed: 0.557, green: 0.557, blue: 0.576, alpha: 1) // #8E8E93
+                    : NSColor(srgbRed: 0.420, green: 0.447, blue: 0.502, alpha: 1) // #6B7280
             }
             let core = sample(try render(status, appearance), coreCenter)
             #expect(abs(core.redComponent - expected.redComponent) < 0.03)

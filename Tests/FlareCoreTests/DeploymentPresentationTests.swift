@@ -112,6 +112,9 @@ struct DeploymentTimelineTests {
             now: minuteAlignedNow
         )
         #expect(fiveMinutesBeforeTick.contains("5"))
+        let compact = RelativeTime.compactText(for: minuteAlignedNow.addingTimeInterval(-5 * 60 - 5), now: minuteAlignedNow)
+        #expect(compact.contains("5"))
+        #expect(compact.count <= fiveMinutesBeforeTick.count)
     }
 }
 

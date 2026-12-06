@@ -50,7 +50,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         item.button?.action = #selector(togglePopover(_:))
 
         popover.behavior = .transient
-        popover.contentSize = NSSize(width: 340, height: 360)
+        popover.contentSize = NSSize(width: 376, height: 420)
         popover.contentViewController = NSHostingController(rootView: MenuContentView(model: model))
         popover.delegate = self
 

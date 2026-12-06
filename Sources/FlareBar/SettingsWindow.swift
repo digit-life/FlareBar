@@ -72,95 +72,52 @@ extension SettingsWindowController: NSWindowDelegate {
     }
 }
 
+// MARK: - 3 标签统一 460×580 Tahoe 设置视图
+
 struct SettingsView: View {
+    enum Tab: Hashable {
+        case accounts
+        case general
+        case about
+    }
+
     var model: AppModel
+    @State private var selectedTab: Tab = .accounts
     @State private var pendingRevoke: String?
+    @Environment(\.openURL) private var openURL
+
     var body: some View {
-        Form {
-            Section("Accounts") {
-                if let restoring = model.tokenOnboarding.restoringNotice {
-                    Text(restoring)
-                        .foregroundStyle(.secondary)
-                }
-                ForEach(model.accounts.accounts, id: \.account.id) { stored in
-                    HStack {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(stored.account.name)
-                            Text(stored.account.id)
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                            if let copy = model.tokenOnboarding.settingsInvalidCopyByAccountID[stored.account.id] {
-                                Text(copy)
-                                    .font(.caption)
-                                    .foregroundStyle(.red)
-                            }
-                        }
-                        Spacer()
-                        Button("Revoke", role: .destructive) {
-                            pendingRevoke = stored.account.id
-                        }
+        VStack(spacing: 0) {
+            // 顶部 Liquid Glass 三标签栏（切标签保持统一 460×580 宽度不跳变）
+            TahoeSegmentedControl(
+                items: [
+                    .init(value: Tab.accounts, title: String(localized: "Accounts")),
+                    .init(value: Tab.general, title: String(localized: "General & Shortcuts")),
+                    .init(value: Tab.about, title: String(localized: "About")),
+                ],
+                selection: $selectedTab,
+                accessibilityLabel: String(localized: "Settings section")
+            )
+            .padding(.horizontal, 16)
+            .padding(.top, 12)
+            .padding(.bottom, 10)
+
+            ScrollView {
+                VStack(alignment: .leading, spacing: 14) {
+                    switch selectedTab {
+                    case .accounts:
+                        accountsTab
+                    case .general:
+                        generalTab
+                    case .about:
+                        aboutTab
                     }
                 }
-
-                TokenEntryForm(model: model, guidance: model.tokenOnboarding.settingsFormGuidance)
-
-                if let revokeFailure = model.revokeFailureMessage {
-                    // 撤销时 Keychain 删除失败：明确告诉用户撤销没有完全生效，而不是假装成功
-                    Text(revokeFailure)
-                        .font(.caption)
-                        .foregroundStyle(.red)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-            }
-
-            Section("Launch & Notifications") {
-                Toggle("Launch at login", isOn: launchAtLoginBinding)
-                if let loginError = model.loginItemError {
-                    Text(loginError).font(.caption).foregroundStyle(.red)
-                }
-                Toggle("Deployment notifications", isOn: notificationsBinding)
-                if let caption = NotificationSettingsPresentation.blockedCaption(
-                    enabled: model.preferences.current.notificationsEnabled,
-                    authorization: model.notificationAuthorization
-                ) {
-                    // 应用里开着、系统里关着：不说的话用户会以为有通知
-                    Text(caption).font(.caption).foregroundStyle(.red)
-                    Link(
-                        NotificationSettingsPresentation.openSystemSettingsTitle,
-                        destination: NotificationSettingsPresentation.systemSettingsURL(
-                            bundleID: Bundle.main.bundleIdentifier
-                        )
-                    )
-                    .font(.caption)
-                }
-            }
-
-            Section("Shortcuts") {
-                Toggle("Global hotkey (\(ShortcutCatalog.globalOpenPanel.display))", isOn: hotKeyBinding)
-                if model.hotKeyRegistrationFailed {
-                    Text("Global hotkey registration failed; \(ShortcutCatalog.globalOpenPanel.display) may already be in use.")
-                        .font(.caption)
-                        .foregroundStyle(.red)
-                }
-                ForEach(ShortcutCatalog.panel, id: \.command) { item in
-                    LabeledContent(label(for: item.command), value: item.chord.display)
-                }
-                Text("Panel shortcuts work while the panel is open and is the key window.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-
-            Section("About") {
-                LabeledContent("Version", value: Self.versionString)
-                LabeledContent("Bundle ID", value: Bundle.main.bundleIdentifier ?? "—")
-                Link("GitHub repository", destination: ProjectLinks.repository)
-                Link("Report an issue / suggest one", destination: ProjectLinks.newIssue)
-                Text("FlareBar is an independent open-source project (MIT License), not affiliated with or endorsed by Cloudflare, Inc. Cloudflare and Cloudflare Pages are trademarks of Cloudflare, Inc.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                .padding(.horizontal, 16)
+                .padding(.top, 4)
+                .padding(.bottom, 18)
             }
         }
-        .formStyle(.grouped)
         .frame(minWidth: 420, idealWidth: 460, minHeight: 460, idealHeight: 580)
         .task { model.refreshNotificationAuthorization() }
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
@@ -181,6 +138,399 @@ struct SettingsView: View {
             Button("Cancel", role: .cancel) { pendingRevoke = nil }
         }
     }
+
+    // MARK: - Tab 1: Accounts
+
+    private var accountsTab: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            if let restoring = model.tokenOnboarding.restoringNotice {
+                HStack(spacing: 8) {
+                    ProgressView().controlSize(.small)
+                    Text(restoring)
+                        .font(.system(size: 12))
+                        .foregroundStyle(TahoeColor.inkSecondary)
+                }
+                .padding(12)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .flarePlane2Card(cornerRadius: 14)
+            }
+
+            if !model.accounts.accounts.isEmpty {
+                VStack(alignment: .leading, spacing: 6) {
+                    TahoeSectionKicker(String(localized: "Connected accounts")) {
+                        let count = model.accounts.accounts.count
+                        Text(count == 1 ? String(localized: "1 ACCOUNT") : String(localized: "\(count) ACCOUNTS"))
+                            .font(.system(size: 10, weight: .semibold, design: .monospaced))
+                            .monospacedDigit()
+                            .foregroundStyle(TahoeColor.inkTertiary)
+                    }
+
+                    VStack(alignment: .leading, spacing: 0) {
+                        ForEach(Array(model.accounts.accounts.enumerated()), id: \.element.account.id) { index, stored in
+                            HStack(alignment: .center, spacing: 10) {
+                                VStack(alignment: .leading, spacing: 3) {
+                                    HStack(spacing: 7) {
+                                        Text(stored.account.name)
+                                            .font(.system(size: 13.5, weight: .semibold))
+                                            .foregroundStyle(TahoeColor.inkPrimary)
+                                            .lineLimit(1)
+                                        if stored.state == .tokenInvalid {
+                                            TahoePill(text: String(localized: "Token Invalid"), style: .failed, uppercase: false)
+                                        } else {
+                                            TahoePill(text: String(localized: "Connected"), style: .live, uppercase: false)
+                                        }
+                                    }
+                                    Text(DetailFormatting.truncatedAccountID(stored.account.id))
+                                        .font(.system(size: 11, design: .monospaced))
+                                        .foregroundStyle(TahoeColor.inkTertiary)
+                                        .help(stored.account.id)
+                                    if let copy = model.tokenOnboarding.settingsInvalidCopyByAccountID[stored.account.id] {
+                                        Text(copy)
+                                            .font(.system(size: 11.5))
+                                            .foregroundStyle(TahoeColor.statusFailed)
+                                            .fixedSize(horizontal: false, vertical: true)
+                                    }
+                                }
+                                Spacer(minLength: 8)
+                                TahoeSecondaryButton(
+                                    title: String(localized: "Revoke"),
+                                    tint: TahoeColor.statusFailed,
+                                    fill: TahoeColor.statusFailedSoft,
+                                    border: TahoeColor.statusFailedBorder,
+                                    height: 26
+                                ) {
+                                    pendingRevoke = stored.account.id
+                                }
+                            }
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 10)
+
+                            if index < model.accounts.accounts.count - 1 {
+                                Rectangle()
+                                    .fill(TahoeColor.surfaceSeparator)
+                                    .frame(height: 1)
+                                    .padding(.leading, 12)
+                            }
+                        }
+                    }
+                    .flarePlane2Card(cornerRadius: 14)
+                }
+            }
+
+            if let revokeFailure = model.revokeFailureMessage {
+                // 撤销时 Keychain 删除失败：明确告诉用户撤销没有完全生效，而不是假装成功
+                Text(revokeFailure)
+                    .font(.system(size: 11.5))
+                    .foregroundStyle(TahoeColor.statusFailed)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(11)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(TahoeColor.statusFailedSoft, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 12, style: .continuous)
+                            .strokeBorder(TahoeColor.statusFailedBorder, lineWidth: 0.75)
+                    )
+            }
+
+            VStack(alignment: .leading, spacing: 6) {
+                TahoeSectionKicker(String(localized: "Add Cloudflare account"))
+                TokenEntryForm(
+                    model: model,
+                    guidance: model.tokenOnboarding.settingsFormGuidance,
+                    compact: true
+                )
+                .padding(12)
+                .flarePlane2Card(cornerRadius: 14)
+            }
+        }
+    }
+
+    // MARK: - Tab 2: General & Shortcuts
+
+    private var generalTab: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            VStack(alignment: .leading, spacing: 6) {
+                TahoeSectionKicker(String(localized: "Launch & Notifications"))
+                VStack(alignment: .leading, spacing: 0) {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Toggle(isOn: launchAtLoginBinding) {
+                            Text("Launch at login")
+                                .font(.system(size: 13, weight: .medium))
+                                .foregroundStyle(TahoeColor.inkPrimary)
+                        }
+                        .toggleStyle(.switch)
+                        .tint(TahoeColor.brandEmber)
+
+                        if let loginError = model.loginItemError {
+                            Text(loginError)
+                                .font(.system(size: 11.5))
+                                .foregroundStyle(TahoeColor.statusFailed)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 11)
+
+                    Rectangle()
+                        .fill(TahoeColor.surfaceSeparator)
+                        .frame(height: 1)
+                        .padding(.leading, 14)
+
+                    VStack(alignment: .leading, spacing: 8) {
+                        Toggle(isOn: notificationsBinding) {
+                            Text("Deployment notifications")
+                                .font(.system(size: 13, weight: .medium))
+                                .foregroundStyle(TahoeColor.inkPrimary)
+                        }
+                        .toggleStyle(.switch)
+                        .tint(TahoeColor.brandEmber)
+
+                        if let caption = NotificationSettingsPresentation.blockedCaption(
+                            enabled: model.preferences.current.notificationsEnabled,
+                            authorization: model.notificationAuthorization
+                        ) {
+                            // 应用里开着、系统里关着：不说的话用户会以为有通知
+                            HStack(alignment: .center, spacing: 10) {
+                                Text(caption)
+                                    .font(.system(size: 11.5))
+                                    .foregroundStyle(TahoeColor.statusFailed)
+                                    .fixedSize(horizontal: false, vertical: true)
+                                Spacer(minLength: 6)
+                                TahoeSecondaryButton(
+                                    title: String(localized: "Open System Settings ↗"),
+                                    tint: TahoeColor.statusFailed,
+                                    fill: TahoeColor.statusFailedSoft,
+                                    border: TahoeColor.statusFailedBorder,
+                                    height: 26
+                                ) {
+                                    openURL(
+                                        NotificationSettingsPresentation.systemSettingsURL(
+                                            bundleID: Bundle.main.bundleIdentifier
+                                        )
+                                    )
+                                }
+                            }
+                            .padding(10)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .background(TahoeColor.statusFailedSoft, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                                    .strokeBorder(TahoeColor.statusFailedBorder, lineWidth: 0.75)
+                            )
+                        }
+                    }
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 11)
+                }
+                .flarePlane2Card(cornerRadius: 14)
+            }
+
+            VStack(alignment: .leading, spacing: 6) {
+                TahoeSectionKicker(String(localized: "Shortcuts"))
+                VStack(alignment: .leading, spacing: 0) {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Toggle(isOn: hotKeyBinding) {
+                            VStack(alignment: .leading, spacing: 3) {
+                                HStack(spacing: 7) {
+                                    Text("Global hotkey")
+                                        .font(.system(size: 13, weight: .medium))
+                                        .foregroundStyle(TahoeColor.inkPrimary)
+                                    TahoeKeyCap(text: ShortcutCatalog.globalOpenPanel.display)
+                                }
+                                Text("Toggle FlareBar panel from anywhere")
+                                    .font(.system(size: 11))
+                                    .foregroundStyle(TahoeColor.inkSecondary)
+                            }
+                        }
+                        .toggleStyle(.switch)
+                        .tint(TahoeColor.brandEmber)
+
+                        if model.hotKeyRegistrationFailed {
+                            Text("Global hotkey registration failed; \(ShortcutCatalog.globalOpenPanel.display) may already be in use.")
+                                .font(.system(size: 11.5))
+                                .foregroundStyle(TahoeColor.statusFailed)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 11)
+
+                    Rectangle()
+                        .fill(TahoeColor.surfaceSeparator)
+                        .frame(height: 1)
+
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text("PANEL SHORTCUTS")
+                            .font(.system(size: 9.5, weight: .semibold, design: .monospaced))
+                            .tracking(0.6)
+                            .foregroundStyle(TahoeColor.inkTertiary)
+                            .padding(.horizontal, 14)
+                            .padding(.top, 10)
+                            .padding(.bottom, 4)
+
+                        let rows = panelShortcutDisplayRows
+                        ForEach(Array(rows.enumerated()), id: \.offset) { index, row in
+                            HStack {
+                                Text(row.title)
+                                    .font(.system(size: 12.5))
+                                    .foregroundStyle(TahoeColor.inkPrimary)
+                                Spacer()
+                                TahoeKeyCap(text: row.chord)
+                            }
+                            .padding(.horizontal, 14)
+                            .padding(.vertical, 7)
+
+                            if index < rows.count - 1 {
+                                Rectangle()
+                                    .fill(TahoeColor.surfaceSeparator)
+                                    .frame(height: 1)
+                                    .padding(.leading, 14)
+                            }
+                        }
+
+                        Text("Panel shortcuts work while the panel is open and active.")
+                            .font(.system(size: 11))
+                            .foregroundStyle(TahoeColor.inkTertiary)
+                            .padding(.horizontal, 14)
+                            .padding(.top, 6)
+                            .padding(.bottom, 11)
+                    }
+                }
+                .flarePlane2Card(cornerRadius: 14)
+            }
+        }
+    }
+
+    /// 面板快捷键展示行：来源于 `ShortcutCatalog.panel`，仅在 UI 展示中插入详情面板本地 `⌘[`
+    /// （不向 `FlareCommand` 枚举增加新 case）。
+    private var panelShortcutDisplayRows: [(title: String, chord: String)] {
+        var rows: [(String, String)] = []
+        for item in ShortcutCatalog.panel {
+            if item.command == .quit {
+                rows.append((String(localized: "Back to project list"), "⌘["))
+            }
+            rows.append((label(for: item.command), item.chord.display))
+        }
+        return rows
+    }
+
+    // MARK: - Tab 3: About
+
+    private var aboutTab: some View {
+        VStack(spacing: 14) {
+            VStack(spacing: 8) {
+                Image(nsImage: NSApp.applicationIconImage)
+                    .resizable()
+                    .interpolation(.high)
+                    .frame(width: 76, height: 76)
+                    .clipShape(RoundedRectangle(cornerRadius: 17, style: .continuous))
+                    .shadow(color: TahoeColor.brandEmber.opacity(0.22), radius: 12, y: 6)
+
+                Text("FlareBar")
+                    .font(.system(size: 20, weight: .bold))
+                    .foregroundStyle(TahoeColor.inkPrimary)
+
+                Text("Cloudflare Pages in your macOS menu bar")
+                    .font(.system(size: 12.5))
+                    .foregroundStyle(TahoeColor.inkSecondary)
+
+                TahoePill(
+                    text: String(localized: "Version \(Self.versionString)"),
+                    style: .ember,
+                    uppercase: false,
+                    monospaced: true
+                )
+                .padding(.top, 2)
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.top, 8)
+
+            // 元数据卡片
+            VStack(spacing: 0) {
+                aboutMetadataRow(
+                    label: String(localized: "Bundle ID"),
+                    value: Bundle.main.bundleIdentifier ?? "—",
+                    monospaced: true,
+                    valueColor: TahoeColor.inkPrimary
+                )
+                Rectangle().fill(TahoeColor.surfaceSeparator).frame(height: 1).padding(.leading, 14)
+                aboutMetadataRow(
+                    label: String(localized: "License"),
+                    value: String(localized: "MIT Open Source"),
+                    monospaced: false,
+                    valueColor: TahoeColor.inkPrimary
+                )
+                Rectangle().fill(TahoeColor.surfaceSeparator).frame(height: 1).padding(.leading, 14)
+                aboutMetadataRow(
+                    label: String(localized: "API Endpoint"),
+                    value: "api.cloudflare.com only",
+                    monospaced: true,
+                    valueColor: TahoeColor.statusLive
+                )
+            }
+            .flarePlane2Card(cornerRadius: 14)
+
+            // 链接卡片
+            VStack(spacing: 0) {
+                aboutLinkRow(title: String(localized: "GitHub Repository"), url: ProjectLinks.repository)
+                Rectangle().fill(TahoeColor.surfaceSeparator).frame(height: 1).padding(.leading, 14)
+                aboutLinkRow(title: String(localized: "Report an Issue / Suggest Feature"), url: ProjectLinks.newIssue)
+            }
+            .flarePlane2Card(cornerRadius: 14)
+
+            Text("FlareBar is an independent open-source project (MIT License), not affiliated with or endorsed by Cloudflare, Inc. Cloudflare and Cloudflare Pages are trademarks of Cloudflare, Inc.")
+                .font(.system(size: 10.5))
+                .foregroundStyle(TahoeColor.inkTertiary)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, 12)
+                .padding(.top, 4)
+        }
+    }
+
+    private func aboutMetadataRow(
+        label: String,
+        value: String,
+        monospaced: Bool,
+        valueColor: Color
+    ) -> some View {
+        HStack {
+            Text(label)
+                .font(.system(size: 12.5))
+                .foregroundStyle(TahoeColor.inkSecondary)
+            Spacer()
+            Text(value)
+                .font(monospaced
+                      ? .system(size: 12, weight: .medium, design: .monospaced)
+                      : .system(size: 12.5, weight: .semibold))
+                .foregroundStyle(valueColor)
+                .textSelection(.enabled)
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 10)
+    }
+
+    private func aboutLinkRow(title: String, url: URL) -> some View {
+        Button {
+            openURL(url)
+        } label: {
+            HStack {
+                Text(title)
+                    .font(.system(size: 13, weight: .medium))
+                    .foregroundStyle(TahoeColor.inkPrimary)
+                Spacer()
+                Image(systemName: "arrow.up.right")
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(TahoeColor.inkSecondary)
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 11)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+
+    // MARK: - Bindings
 
     private var launchAtLoginBinding: Binding<Bool> {
         Binding(
@@ -212,24 +562,20 @@ struct SettingsView: View {
         )
     }
 
-
-
     private func label(for command: FlareCommand) -> String {
         switch command {
         case .refresh: return String(localized: "Refresh")
         case .openSettings: return String(localized: "Settings")
         case .addAccount: return String(localized: "Add account")
         case .filterAll: return String(localized: "Show all accounts")
-        case .quit: return String(localized: "Quit")
+        case .quit: return String(localized: "Quit FlareBar")
         case .openPanel: return String(localized: "Open panel")
         }
     }
-
 
     private static var versionString: String {
         let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "dev"
         let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "—"
         return "\(version) (\(build))"
     }
-
 }

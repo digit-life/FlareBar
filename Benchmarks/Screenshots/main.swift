@@ -12,6 +12,8 @@ struct ShowcaseProject {
     let name: String
     let status: String
     let minutesAgo: Int
+    let commitMessage: String
+    let trigger: String
 }
 
 struct ShowcaseAccount {
@@ -23,15 +25,15 @@ struct ShowcaseAccount {
 enum Showcase {
     static let accounts = [
         ShowcaseAccount(id: String(format: "%032x", 0xA1), name: "Acme Inc", projects: [
-            ShowcaseProject(name: "marketing-site", status: "success", minutesAgo: 4),
-            ShowcaseProject(name: "docs", status: "success", minutesAgo: 95),
-            ShowcaseProject(name: "blog", status: "failure", minutesAgo: 26),
-            ShowcaseProject(name: "storybook", status: "active", minutesAgo: 1),
-            ShowcaseProject(name: "status-page", status: "success", minutesAgo: 60 * 24 * 3),
+            ShowcaseProject(name: "marketing-site", status: "success", minutesAgo: 4, commitMessage: "Update pricing page copy", trigger: "github:push"),
+            ShowcaseProject(name: "docs", status: "success", minutesAgo: 120, commitMessage: "Add webhook retry examples", trigger: "github:push"),
+            ShowcaseProject(name: "blog", status: "failure", minutesAgo: 26, commitMessage: "Upgrade build tooling", trigger: "github:push"),
+            ShowcaseProject(name: "storybook", status: "active", minutesAgo: 1, commitMessage: "Update button tokens", trigger: "github:push"),
+            ShowcaseProject(name: "status-page", status: "success", minutesAgo: 60 * 24 * 3, commitMessage: "Bump uptime checks", trigger: "github:push"),
         ]),
         ShowcaseAccount(id: String(format: "%032x", 0xB2), name: "Side Projects", projects: [
-            ShowcaseProject(name: "portfolio", status: "success", minutesAgo: 60 * 24 * 5),
-            ShowcaseProject(name: "recipes", status: "success", minutesAgo: 60 * 24 * 12),
+            ShowcaseProject(name: "portfolio", status: "success", minutesAgo: 60 * 24 * 5, commitMessage: "Manual upload from FlareBar", trigger: "ad_hoc"),
+            ShowcaseProject(name: "recipes", status: "success", minutesAgo: 60 * 24 * 14, commitMessage: "Add sourdough notes", trigger: "github:push"),
         ]),
     ]
 
@@ -43,8 +45,8 @@ enum Showcase {
         ("success", "Update pricing page copy", 4, "github:push"),
         ("success", "Fix hero image on Safari", 180, "github:push"),
         ("failure", "Upgrade build tooling", 60 * 26, "github:push"),
-        ("success", "Add customer logos section", 60 * 50, "github:push"),
         ("success", "Manual upload from FlareBar", 60 * 24 * 4, "ad_hoc"),
+        ("success", "Add customer logos section", 60 * 24 * 6, "github:push"),
         ("success", "Initial launch", 60 * 24 * 9, "github:push"),
     ]
 }
@@ -82,14 +84,42 @@ final class ShowcaseRoutes: @unchecked Sendable {
         }
         let formatter = ISO8601DateFormatter()
         formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        func stamp(secondsAgo: Int) -> String {
+            formatter.string(from: now.addingTimeInterval(-Double(secondsAgo)))
+        }
         func stamp(minutesAgo: Int) -> String {
-            formatter.string(from: now.addingTimeInterval(-Double(minutesAgo) * 60))
+            stamp(secondsAgo: minutesAgo * 60)
         }
 
         guard let projectTemplate = (try load("projects-p1.json")["result"] as? [[String: Any]])?.first,
               let deploymentTemplate = (try load("deployments-poll.json")["result"] as? [[String: Any]])?.first
         else {
             throw ShotError(description: "fixtures do not have the expected shape")
+        }
+
+        func makeStages(status: String, minutesAgo: Int, trigger: String) -> [[String: Any]] {
+            let base = minutesAgo * 60
+            if trigger == "ad_hoc" {
+                return [
+                    ["name": "queued", "status": "success", "started_on": stamp(secondsAgo: base + 5), "ended_on": stamp(secondsAgo: base + 4)],
+                    ["name": "deploy", "status": status, "started_on": stamp(secondsAgo: base + 4), "ended_on": stamp(secondsAgo: base)],
+                ]
+            }
+            if status == "failure" {
+                return [
+                    ["name": "queued", "status": "success", "started_on": stamp(secondsAgo: base + 27), "ended_on": stamp(secondsAgo: base + 25)],
+                    ["name": "initialize", "status": "success", "started_on": stamp(secondsAgo: base + 25), "ended_on": stamp(secondsAgo: base + 21)],
+                    ["name": "clone_repo", "status": "success", "started_on": stamp(secondsAgo: base + 21), "ended_on": stamp(secondsAgo: base + 18)],
+                    ["name": "build", "status": "failure", "started_on": stamp(secondsAgo: base + 18), "ended_on": stamp(secondsAgo: base)],
+                ]
+            }
+            return [
+                ["name": "queued", "status": "success", "started_on": stamp(secondsAgo: base + 24), "ended_on": stamp(secondsAgo: base + 22)],
+                ["name": "initialize", "status": "success", "started_on": stamp(secondsAgo: base + 22), "ended_on": stamp(secondsAgo: base + 18)],
+                ["name": "clone_repo", "status": "success", "started_on": stamp(secondsAgo: base + 18), "ended_on": stamp(secondsAgo: base + 15)],
+                ["name": "build", "status": status, "started_on": stamp(secondsAgo: base + 15), "ended_on": stamp(secondsAgo: base + 3)],
+                ["name": "deploy", "status": status, "started_on": stamp(secondsAgo: base + 3), "ended_on": stamp(secondsAgo: base)],
+            ]
         }
 
         func deployment(
@@ -106,10 +136,9 @@ final class ShowcaseRoutes: @unchecked Sendable {
             d["aliases"] = NSNull()
             d["created_on"] = stamp(minutesAgo: minutesAgo + 1)
             d["modified_on"] = stamp(minutesAgo: minutesAgo)
-            var stage = (d["latest_stage"] as? [String: Any]) ?? [:]
-            stage["name"] = "deploy"
-            stage["status"] = status
-            d["latest_stage"] = stage
+            let stages = makeStages(status: status, minutesAgo: minutesAgo, trigger: trigger)
+            d["stages"] = stages
+            d["latest_stage"] = stages.last ?? ["name": "deploy", "status": status]
             d["deployment_trigger"] = [
                 "type": trigger,
                 "metadata": [
@@ -147,8 +176,8 @@ final class ShowcaseRoutes: @unchecked Sendable {
                     ? productionList[0]
                     : deployment(
                         index: 100 + counter, project: project.name, environment: "production",
-                        status: project.status, message: "Latest production deployment",
-                        minutesAgo: project.minutesAgo, trigger: "github:push", branch: "main"
+                        status: project.status, message: project.commitMessage,
+                        minutesAgo: project.minutesAgo, trigger: project.trigger, branch: "main"
                     )
                 p["canonical_deployment"] = canonical
                 p["latest_deployment"] = canonical
@@ -162,18 +191,21 @@ final class ShowcaseRoutes: @unchecked Sendable {
         let previewList = [
             deployment(
                 index: 50, project: Showcase.featuredProject, environment: "preview", status: "success",
-                message: "Try the new checkout flow", minutesAgo: 42, trigger: "github:push", branch: "checkout-redesign"
+                message: "Test annual pricing toggle & billing table", minutesAgo: 12, trigger: "github:push", branch: "feat/pricing-v2"
             ),
             deployment(
-                index: 51, project: Showcase.featuredProject, environment: "preview", status: "success",
-                message: "Manual upload from FlareBar", minutesAgo: 60 * 7, trigger: "ad_hoc", branch: "preview"
+                index: 51, project: Showcase.featuredProject, environment: "preview", status: "active",
+                message: "Fix Safari hero image aspect ratio", minutesAgo: 1, trigger: "github:push", branch: "fix/safari-hero"
             ),
         ]
         preview = try encode(envelope(previewList, total: previewList.count))
+        let logBase = 60 * 26 * 60
         let logLines: [[String: Any]] = [
-            "Cloning repository...", "Installing dependencies", "Executing user command: npm run build",
-            "error: Cannot find module 'vite-plugin-legacy'", "Failed: build command exited with code: 1",
-        ].map { ["ts": stamp(minutesAgo: 60 * 26), "line": $0] }
+            (logBase + 10, "$ npm run build"),
+            (logBase + 8, "vite v6.2.1 building dist..."),
+            (logBase + 5, "error TS2322: Missing prop width"),
+            (logBase + 5, "Failed: build exited with code 1"),
+        ].map { ["ts": stamp(secondsAgo: $0.0), "line": $0.1] }
         logs = try encode(["result": ["data": logLines, "total": logLines.count], "success": true])
     }
 
@@ -236,19 +268,90 @@ final class ShowcaseTokenStore: TokenStore, @unchecked Sendable {
     func allAccountIDs() throws -> [String] { lock.withLock { tokens.keys.sorted() } }
 }
 
-// MARK: - 离屏渲染
+// MARK: - 离屏渲染（24pt Tahoe 渐变画布 + 18pt 液态玻璃外壳 + 18pt 柔和投影）
 
-/// 把视图放进不上屏的窗口，按 2x 画进位图。背景与圆角在这里补上（popover / NSPanel 的窗口背景不属于 SwiftUI 视图）。
+struct TahoeScreenshotBackdrop: View {
+    let dark: Bool
+
+    var body: some View {
+        ZStack {
+            if dark {
+                LinearGradient(
+                    colors: [
+                        Color(red: 0.086, green: 0.114, blue: 0.212),
+                        Color(red: 0.094, green: 0.098, blue: 0.145),
+                        Color(red: 0.196, green: 0.125, blue: 0.106),
+                    ],
+                    startPoint: .topLeading,
+                    endPoint: .bottomTrailing
+                )
+                RadialGradient(
+                    colors: [Color(red: 0.18, green: 0.26, blue: 0.56).opacity(0.42), .clear],
+                    center: .topLeading,
+                    startRadius: 20,
+                    endRadius: 340
+                )
+                RadialGradient(
+                    colors: [Color(red: 0.68, green: 0.31, blue: 0.15).opacity(0.30), .clear],
+                    center: .bottomTrailing,
+                    startRadius: 20,
+                    endRadius: 320
+                )
+            } else {
+                LinearGradient(
+                    colors: [
+                        Color(red: 0.784, green: 0.855, blue: 0.996),
+                        Color(red: 0.918, green: 0.875, blue: 0.969),
+                        Color(red: 0.988, green: 0.859, blue: 0.773),
+                    ],
+                    startPoint: .topLeading,
+                    endPoint: .bottomTrailing
+                )
+                RadialGradient(
+                    colors: [Color(red: 0.67, green: 0.80, blue: 1.0).opacity(0.45), .clear],
+                    center: .topLeading,
+                    startRadius: 20,
+                    endRadius: 340
+                )
+                RadialGradient(
+                    colors: [Color(red: 1.0, green: 0.77, blue: 0.62).opacity(0.45), .clear],
+                    center: .bottomTrailing,
+                    startRadius: 20,
+                    endRadius: 340
+                )
+            }
+        }
+    }
+}
+
+/// 把视图放进不上屏的窗口，包在 24pt Tahoe 柔和背景框与 18pt 圆角液态玻璃壳里，按 2x 画进位图。
 @MainActor
 func renderPNG<V: View>(_ view: V, size: NSSize, dark: Bool, scale: CGFloat = 2) throws -> Data {
-    let shape = RoundedRectangle(cornerRadius: 12)
-    let framed = view
-        .background(Color(nsColor: .windowBackgroundColor))
-        .clipShape(shape)
-        .overlay(shape.strokeBorder(Color(nsColor: .separatorColor)))
+    let shellShape = RoundedRectangle(cornerRadius: 18, style: .continuous)
+    let shellFill = dark
+        ? Color(red: 0.082, green: 0.094, blue: 0.125).opacity(0.84)
+        : Color.white.opacity(0.66)
+    let rimStroke = dark
+        ? Color.white.opacity(0.16)
+        : Color.white.opacity(0.88)
+
+    let framed = ZStack {
+        TahoeScreenshotBackdrop(dark: dark)
+        view
+            .background(shellFill, in: shellShape)
+            .clipShape(shellShape)
+            .overlay(shellShape.strokeBorder(rimStroke, lineWidth: 1.25))
+            .shadow(color: Color.black.opacity(dark ? 0.50 : 0.16), radius: 18, y: 10)
+            .padding(24)
+    }
+    .environment(\.colorScheme, dark ? .dark : .light)
+
     let controller = NSHostingController(rootView: framed)
     let window = NSWindow(
-        contentRect: NSRect(origin: NSPoint(x: -20_000, y: -20_000), size: size),
+        contentRect: NSRect(
+            origin: NSPoint(x: -20_000, y: -20_000),
+            size: NSSize(width: size.width + 48, height: size.height + 48)
+        ),
         styleMask: [.borderless], backing: .buffered, defer: false
     )
     window.isReleasedWhenClosed = false
@@ -270,8 +373,8 @@ func renderPNG<V: View>(_ view: V, size: NSSize, dark: Bool, scale: CGFloat = 2)
               bitmapDataPlanes: nil,
               pixelsWide: Int(bounds.width * scale), pixelsHigh: Int(bounds.height * scale),
               bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false,
-              colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0
-          )
+              colorSpaceName: .calibratedRGB, bytesPerRow: 0, bitsPerPixel: 0
+          )?.retagging(with: .sRGB)
     else {
         throw ShotError(description: "could not create a bitmap for the view")
     }
@@ -321,28 +424,47 @@ func runScreenshots() async throws {
     model.stop()
     model.panelOpen = true
 
-    for dark in [false, true] {
-        let name = dark ? "menu-dark.png" : "menu-light.png"
-        let png = try renderPNG(MenuContentView(model: model), size: NSSize(width: 340, height: 360), dark: dark)
-        try png.write(to: output.appending(path: name))
-    }
-
-    model.openDetail = { _, _ in }
+    // 高亮首行 marketing-site 以展示 Tahoe 键盘焦点环
     let account = Showcase.accounts[0]
     guard let project = model.projects.projectsByAccount[account.id]?
         .first(where: { $0.name == Showcase.featuredProject })
     else {
         throw ShotError(description: "featured project is missing from the model")
     }
+    model.highlightedProject = MenuListItem(accountID: account.id, projectID: project.id)
+
+    for dark in [false, true] {
+        let name = dark ? "menu-dark.png" : "menu-light.png"
+        let png = try renderPNG(
+            MenuContentView(model: model),
+            size: NSSize(width: MenuContentView.width, height: 560),
+            dark: dark
+        )
+        try png.write(to: output.appending(path: name))
+    }
+
+    model.openDetail = { _, _ in }
     model.selectProject(project, accountID: account.id)
     try await waitUntil("deployments") {
         model.deployments.isLoaded && model.deployments.deployments.count == Showcase.productionDeployments.count
     }
+
+    // 展开失败部署并加载日志，使详情截图呈现完整阶段导轨 + 暗黑终端 LogTailView
+    if let failed = model.deployments.deployments.first(where: { $0.latestStage?.status == .failure }) {
+        model.session.toggleExpanded(failed.id)
+        model.fetchLogsIfNeeded(for: failed)
+        try await waitUntil("failure logs") {
+            model.deployments.logsByDeploymentID[failed.id] != nil
+        }
+    }
+
     for dark in [false, true] {
         let name = dark ? "detail-dark.png" : "detail-light.png"
         let png = try renderPNG(
-            ProjectDetailView(model: model).frame(width: ProjectDetailPanel.size.width),
-            size: ProjectDetailPanel.size, dark: dark
+            ProjectDetailView(model: model, showsSimulatedCloseControl: true)
+                .frame(width: ProjectDetailPanel.size.width),
+            size: ProjectDetailPanel.size,
+            dark: dark
         )
         try png.write(to: output.appending(path: name))
     }
